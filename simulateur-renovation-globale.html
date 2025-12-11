@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulateur de Rénovation Globale - Artisans Suisse 🇨🇭</title>
+    <meta name="description" content="Simulez votre projet de rénovation globale en Suisse. Calculez les économies d'énergie et les aides financières disponibles pour vos travaux de climatisation, chauffage, isolation et panneaux solaires." />
+    
+    <link rel="icon" type="image/png" href="https://artisanspaclimchauffagechalon.fr/images/Logo2.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" title="Retour à l'accueil">
+                    <img src="https://artisanspaclimchauffagechalon.fr/images/Logo2.png" alt="Logo Artisans Suisse 🇨🇭" />
+                </a>
+            </div>
+            <nav id="nav">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#services-overview">Services</a></li>
+                    <li><a href="simulateur-renovation-globale.html" class="active">Simulateur</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="tel:+41798196524" class="btn-call"><i class="fas fa-phone"></i> +41 79 819 65 24</a></li>
+                </ul>
+            </nav>
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <video autoplay muted loop playsinline>
+            <source src="images/accueil.mp4" type="video/mp4">
+            Votre navigateur ne supporte pas la vidéo HTML5.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="fade-in">Artisans Experts en Climatisation, Chauffage & Isolation 🇨🇭</h1>
+            <p class="fade-in delay-1">Votre confort thermique à Genève et Zürich</p>
+            <div class="hero-buttons fade-in delay-2">
+                <a href="simulateur-renovation-globale.html" class="btn btn-primary"><i class="fas fa-calculator"></i> Simuler ma Rénovation</a>
+                <a href="contact.html?rappel=true" class="btn btn-secondary" id="btn-rappel"><i class="fas fa-phone"></i> Me faire Rappeler</a>
+                <a href="contact.html" class="btn btn-outline"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+            <div class="hero-phone fade-in delay-3">
+                <a href="tel:+41798196524" class="hero-phone-link">
+                    <i class="fas fa-phone-alt"></i> +41 79 819 65 24
+                </a>
+            </div>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay invisible opacity-0"></div>
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <img src="https://artisanspaclimchauffagechalon.fr/images/Logo2.png" alt="Artisans Suisse" />
+            </div>
+            <button id="mobile-menu-close-btn" class="mobile-menu-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="index.html#services-overview">Services</a></li>
+                <li><a href="simulateur-renovation-globale.html">Simulateur</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="tel:+41798196524" class="btn-call"><i class="fas fa-phone"></i> +41 79 819 65 24</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Simulator Hero -->
+    <section class="simulator-hero">
+        <div class="container">
+            <h1>Simulateur de Rénovation Globale 🇨🇭</h1>
+            <p>Calculez vos économies et aides financières en 3 minutes</p>
+        </div>
+    </section>
+
+    <!-- Simulator Section -->
+    <section id="simulator" class="section">
+        <div class="container">
+            <div class="simulator-container">
+                <div class="simulator-header">
+                    <h2>Simulez votre projet de rénovation</h2>
+                    <p>Découvrez les économies d'énergie et les aides disponibles pour votre projet</p>
+                </div>
+
+                <div class="simulator-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        Étape <span id="current-step">1</span> sur <span id="total-steps">5</span>
+                    </div>
+                </div>
+
+                <form id="renovation-simulator" class="simulator-form">
+                    <!-- Étape 1: Type de bien -->
+                    <div class="form-step active" data-step="1">
+                        <h3>Type de bien</h3>
+                        <div class="form-group">
+                            <label>Quel type de bien souhaitez-vous rénover ? *</label>
+                            <div class="radio-group">
+                                <label class="radio-card">
+                                    <input type="radio" name="type-bien" value="maison" required />
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">
+                                        <i class="fas fa-home"></i>
+                                        Maison
+                                    </span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="type-bien" value="appartement" />
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">
+                                        <i class="fas fa-building"></i>
+                                        Appartement
+                                    </span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="type-bien" value="bureaux" />
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">
+                                        <i class="fas fa-briefcase"></i>
+                                        Bureaux
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="surface">Surface habitable (m²) *</label>
+                                <input type="number" id="surface" name="surface" min="20" max="1000" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="annee-construction">Année de construction *</label>
+                                <select id="annee-construction" name="annee-construction" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="avant-1970">Avant 1970</option>
+                                    <option value="1970-1980">1970-1980</option>
+                                    <option value="1980-1990">1980-1990</option>
+                                    <option value="1990-2000">1990-2000</option>
+                                    <option value="2000-2010">2000-2010</option>
+                                    <option value="apres-2010">Après 2010</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Étape 2: Travaux souhaités -->
+                    <div class="form-step" data-step="2">
+                        <h3>Travaux souhaités</h3>
+                        <div class="form-group">
+                            <label>Quels travaux souhaitez-vous réaliser ? *</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="travaux" value="isolation" />
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-label">
+                                        <i class="fas fa-thermometer-half"></i>
+                                        Isolation thermique
+                                    </span>
+                                </label>
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="travaux" value="chauffage" />
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-label">
+                                        <i class="fas fa-fire"></i>
+                                        Système de chauffage
+                                    </span>
+                                </label>
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="travaux" value="climatisation" />
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-label">
+                                        <i class="fas fa-snowflake"></i>
+                                        Climatisation
+                                    </span>
+                                </label>
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="travaux" value="pompe-chaleur" />
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-label">
+                                        <i class="fas fa-heat"></i>
+                                        Pompe à chaleur
+                                    </span>
+                                </label>
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="travaux" value="panneaux-solaires" />
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-label">
+                                        <i class="fas fa-solar-panel"></i>
+                                        Panneaux solaires
+                                    </span>
+                                </label>
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="travaux" value="borne-recharge" />
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-label">
+                                        <i class="fas fa-charging-station"></i>
+                                        Borne de recharge IRVE
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Étape 3: Budget -->
+                    <div class="form-step" data-step="3">
+                        <h3>Budget et financement</h3>
+                        <div class="form-group">
+                            <label for="budget">Budget approximatif (CHF) *</label>
+                            <select id="budget" name="budget" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="5000-15000">5 000 - 15 000 CHF</option>
+                                <option value="15000-30000">15 000 - 30 000 CHF</option>
+                                <option value="30000-50000">30 000 - 50 000 CHF</option>
+                                <option value="50000-100000">50 000 - 100 000 CHF</option>
+                                <option value="100000+">Plus de 100 000 CHF</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Souhaitez-vous des informations sur les aides financières ?</label>
+                            <div class="radio-group inline">
+                                <label class="radio-option">
+                                    <input type="radio" name="aides-info" value="oui" />
+                                    <span class="radio-custom"></span>
+                                    <span>Oui</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="aides-info" value="non" />
+                                    <span class="radio-custom"></span>
+                                    <span>Non</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Étape 4: Coordonnées -->
+                    <div class="form-step" data-step="4">
+                        <h3>Vos coordonnées</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prenom">Prénom *</label>
+                                <input type="text" id="prenom" name="prenom" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="nom">Nom *</label>
+                                <input type="text" id="nom" name="nom" required />
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email-simulateur">Email *</label>
+                            <input type="email" id="email-simulateur" name="email-simulateur" required />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telephone">Téléphone *</label>
+                            <input type="tel" id="telephone" name="telephone" required />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="code-postal">Code postal *</label>
+                            <input type="text" id="code-postal" name="code-postal" pattern="[0-9]{4}" required />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ville">Ville *</label>
+                            <select id="ville" name="ville" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="Geneve">Genève</option>
+                                <option value="Zurich">Zürich</option>
+                                <option value="Lausanne">Lausanne</option>
+                                <option value="Bern">Berne</option>
+                                <option value="Bale">Bâle</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Étape 5: Validation -->
+                    <div class="form-step" data-step="5">
+                        <h3>Récapitulatif</h3>
+                        <div class="summary-container">
+                            <div class="summary-item">
+                                <strong>Type de bien:</strong>
+                                <span id="summary-type-bien">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <strong>Surface:</strong>
+                                <span id="summary-surface">-</span> m²
+                            </div>
+                            <div class="summary-item">
+                                <strong>Année de construction:</strong>
+                                <span id="summary-annee">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <strong>Travaux sélectionnés:</strong>
+                                <span id="summary-travaux">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <strong>Budget:</strong>
+                                <span id="summary-budget">-</span> CHF
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="accept-conditions" name="accept-conditions" required />
+                                <span class="checkbox-custom"></span>
+                                <span>J'accepte que mes données soient utilisées pour me recontacter concernant mon projet de rénovation *</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Boutons de navigation -->
+                    <div class="form-navigation">
+                        <button type="button" id="btn-prev" class="btn btn-outline">
+                            <i class="fas fa-arrow-left"></i> Précédent
+                        </button>
+                        <button type="button" id="btn-next" class="btn btn-primary">
+                            Suivant <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button type="submit" id="btn-submit" class="btn btn-success" style="display: none;">
+                            <i class="fas fa-paper-plane"></i> Envoyer ma demande
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Résultats -->
+                <div id="result-container" class="result-container" style="display: none;">
+                    <div class="result-success">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Merci pour votre demande !</h3>
+                        <p>Nous avons bien reçu votre demande de simulation.</p>
+                        <p>Un de nos experts vous contactera dans les plus brefs délais pour discuter de votre projet et vous présenter nos solutions personnalisées.</p>
+                        <div class="result-contact">
+                            <p><strong>Email:</strong> <span id="result-email"></span></p>
+                            <p><strong>Téléphone:</strong> <span id="result-phone"></span></p>
+                        </div>
+                        <div class="result-buttons">
+                            <button id="btn-restart" class="btn btn-primary">
+                                <i class="fas fa-redo"></i> Nouvelle simulation
+                            </button>
+                            <a href="index.html" class="btn btn-outline">
+                                <i class="fas fa-home"></i> Retour à l'accueil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section bg-primary text-white">
+        <div class="container text-center">
+            <h2 class="h3">Des questions sur votre simulation ?</h2>
+            <p>Contactez-nous pour un devis personnalisé</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn btn-white-outline">Nous contacter</a>
+                <a href="tel:+41798196524" class="btn btn-white">Nous appeler</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section footer-services">
+                    <h3>Nos Services</h3>
+                    <ul>
+                        <li><a href="expert-de-la-climatisation.html">Climatisation</a></li>
+                        <li><a href="expert-de-la-pompe-a-chaleur.html">Pompe à chaleur</a></li>
+                        <li><a href="expert-de-la-chaleur.html">Chauffage</a></li>
+                        <li><a href="expert-des-panneaux-photovoltaiques.html">Panneaux solaires</a></li>
+                        <li><a href="expert-en-isolation.html">Isolation</a></li>
+                        <li><a href="expert-des-couvertures.html">Couverture & étanchéité</a></li>
+                        <li><a href="expert-des-bornes-irve.html">Bornes IRVE</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section footer-contact">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+41798196524">+41 79 819 65 24</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:contact.egsch@gmail.com">contact.egsch@gmail.com</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Genève & Zürich</p>
+                </div>
+                <div class="footer-section footer-hours">
+                    <h3>Horaires</h3>
+                    <p>Lundi - Vendredi: 8h - 18h</p>
+                    <p>Samedi: 9h - 12h</p>
+                    <p>Dimanche: Fermé</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Artisans Suisse. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="security.txt">Sécurité</a>
+                    <a href="humans.txt">Humans.txt</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="simulateur.js"></script>
+    <script>
+        // Initialisation du simulateur
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifier si l'URL contient le paramètre rappel
+            const urlParams = new URLSearchParams(window.location.search);
+            const rappel = urlParams.get('rappel');
+            if (rappel === 'true') {
+                // Ouvrir automatiquement le popup de rappel
+                const popupOverlay = document.getElementById('popupOverlay');
+                if (popupOverlay) {
+                    popupOverlay.classList.add('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
